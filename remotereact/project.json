@@ -1,0 +1,92 @@
+{
+  "name": "remotereact",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "remotereact/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "compiler": "babel",
+        "outputPath": "dist/remotereact",
+        "index": "remotereact/src/index.html",
+        "baseHref": "/",
+        "main": "remotereact/src/main.ts",
+        "tsConfig": "remotereact/tsconfig.app.json",
+        "assets": ["remotereact/src/favicon.ico", "remotereact/src/assets"],
+        "styles": ["remotereact/src/styles.scss"],
+        "scripts": [],
+        "webpackConfig": "remotereact/webpack.config.ts"
+      },
+      "configurations": {
+        "development": {
+          "extractLicenses": false,
+          "optimization": false,
+          "sourceMap": true,
+          "vendorChunk": true
+        },
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "remotereact/src/environments/environment.ts",
+              "with": "remotereact/src/environments/environment.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "webpackConfig": "remotereact/webpack.config.prod.ts"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/react:module-federation-dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "remotereact:build",
+        "hmr": true,
+        "port": 4202
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "remotereact:build:development"
+        },
+        "production": {
+          "buildTarget": "remotereact:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/react:module-federation-static-server",
+      "defaultConfiguration": "production",
+      "options": {
+        "serveTarget": "remotereact:serve"
+      },
+      "configurations": {
+        "development": {
+          "serveTarget": "remotereact:serve:development"
+        },
+        "production": {
+          "serveTarget": "remotereact:serve:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "remotereact/jest.config.ts"
+      }
+    }
+  }
+}

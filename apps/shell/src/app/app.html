@@ -1,2 +1,11 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<nav class="menu">
+  <h1>Module Federation - Shell Angular</h1>
+  <ul class="remote-menu">
+    <li><a routerLink="/">Home</a></li>
+    <li><a routerLink="/remoteangular">Remote Angular</a></li>
+    <li><a routerLink="/remotereact">Remote React</a></li>
+  </ul>
+</nav>
+<div class="content">
+  <router-outlet></router-outlet>
+</div>
